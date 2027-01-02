@@ -146,7 +146,7 @@
   display: grid;
   justify-items: center;
   gap: 12px;
-  width: min(calc(100% - var(--gutter) * 2), 760px);
+  width: min(calc(100% - var(--gutter) * 2), 780px);
   translate: -50% 0;
   opacity: calc((var(--intro) - 0.75) * 4);
   pointer-events: none;
@@ -163,22 +163,22 @@
   text-shadow: 0 1px 20px rgb(3 4 7 / 0.6);
 }
 
+/* Compositor-only opacity + subtle translateY crossfade (no expensive blur pass). */
 .caption p {
   grid-area: 1 / 1;
   opacity: 0;
-  filter: blur(6px);
-  translate: 0 6px;
+  transform: translate3d(0, 6px, 0);
+  pointer-events: none;
   transition:
-    opacity 450ms var(--ease-out),
-    filter 450ms var(--ease-out),
-    translate 650ms var(--ease-emphasized);
+    opacity 320ms var(--ease-out),
+    transform 420ms var(--ease-emphasized);
 }
 
 .caption p[data-on] {
   opacity: 1;
-  filter: none;
-  translate: none;
-  transition-delay: 120ms;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+  transition-delay: 80ms;
 }
 
 .caption b {
@@ -191,7 +191,7 @@
 .caption span {
   display: block;
   margin-top: 2px;
-  color: rgb(255 255 255 / 0.8);
+  color: rgb(255 255 255 / 0.82);
   font-size: clamp(0.88rem, 0.84rem + 0.18vw, 0.98rem);
   text-wrap: balance;
 }
@@ -211,7 +211,9 @@
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: color 250ms var(--ease-out);
+  transition:
+    color 220ms var(--ease-out),
+    background-color 220ms var(--ease-out);
 }
 
 /* Each step is a short line above its name; done ones are half lit, the current one fully. */
@@ -224,12 +226,12 @@
   height: 2px;
   border-radius: 2px;
   background: rgb(255 255 255 / 0.28);
-  transition: background-color 300ms var(--ease-out);
+  transition: background-color 260ms var(--ease-out);
 }
 
 @media (hover: hover) {
   .steps button:hover {
-    color: rgb(255 255 255 / 0.85);
+    color: rgb(255 255 255 / 0.88);
   }
 }
 
@@ -245,11 +247,12 @@
   background: #fff;
 }
 
+.steps .resume,
 .steps .watch {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-left: 10px;
+  margin-left: 8px;
   padding: 6px 12px 6px 10px;
   border-radius: var(--radius-capsule);
   color: #fff;
@@ -257,19 +260,46 @@
   box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.4);
 }
 
+.steps .resume {
+  background: rgb(255 255 255 / 0.2);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.55);
+}
+
+.steps .resume::before,
 .steps .watch::before {
   content: none;
 }
 
 @media (hover: hover) {
+  .steps .resume:hover,
   .steps .watch:hover {
-    background: rgb(255 255 255 / 0.22);
+    background: rgb(255 255 255 / 0.26);
+  }
+}
+
+.skipInline {
+  margin-left: 8px;
+  padding: 6px 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.52);
+  white-space: nowrap;
+  transition: color 220ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .skipInline:hover {
+    color: rgb(255 255 255 / 0.88);
   }
 }
 
 @media (pointer: coarse) {
   .steps button {
     padding-block: 14px 8px;
+  }
+  .steps .resume,
+  .steps .watch {
+    padding-block: 7px;
   }
 }
 
@@ -292,7 +322,9 @@
     --below: 176px;
   }
 
-  .steps .watch {
-    margin: 6px 0 0;
+  .steps .resume,
+  .steps .watch,
+  .skipInline {
+    margin: 6px 4px 0;
   }
 }

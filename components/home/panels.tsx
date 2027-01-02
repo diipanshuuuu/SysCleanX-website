@@ -6,11 +6,15 @@
 // (components/motion.ts), then stays interactive.
 import { Check, FileWarning, FolderOpen, KeyRound, Lock, Minus, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type Ref } from "react";
+import { BROKEN_ITEMS, DEBLOAT_ITEMS, DISK_DRIVES, DUPLICATE_GROUPS, GB, SERVICE_GROUPS, STARTUP_ITEMS } from "@/components/app-demo-data";
 import { DiscordMark } from "@/components/icons";
 import { usePlay, useSteps, useTween } from "@/components/motion";
 import { formatBytes, formatCount } from "@/lib/format";
 
-const GB = 1024 ** 3;
+const STARTUP = STARTUP_ITEMS;
+const BROKEN = BROKEN_ITEMS;
+const DRIVES = DISK_DRIVES;
+const GROUPS = DUPLICATE_GROUPS;
 
 function Panel({ children, className = "", ref }: { children: React.ReactNode; className?: string; ref?: Ref<HTMLDivElement> }) {
   return (
@@ -184,14 +188,6 @@ export function UninstallPanel() {
   );
 }
 
-const STARTUP = [
-  { name: "Discord", where: "Your account", final: true },
-  { name: "Steam", where: "Your account", final: false },
-  { name: "Spotify", where: "Startup folder", final: true },
-  { name: "Microsoft Teams", where: "Your account", final: false },
-  { name: "OldUpdater", where: "All users", final: false, missing: true },
-];
-
 /** The Startup page's switches: three flip off by themselves, then they are yours. */
 export function StartupPanel() {
   const ref = useRef<HTMLDivElement>(null);
@@ -235,12 +231,6 @@ export function StartupPanel() {
     </Panel>
   );
 }
-
-const SERVICE_GROUPS = [
-  { name: "Telemetry & Diagnostics", detail: "5 services · usage & crash uploads", ram: 71, target: "Disabled" },
-  { name: "Xbox & Gaming Services", detail: "3 services · background auth & saves", ram: 32, target: "Manual" },
-  { name: "Apps & Cross-Device Sync", detail: "2 services · offline maps & sync host", ram: 24, target: "Disabled" },
-];
 
 /** Curated Windows services groups: ticks them, saves a snapshot, optimizes, and offers Rollback. */
 export function ServicesPanel() {
@@ -339,13 +329,6 @@ export function ServicesPanel() {
   );
 }
 
-const DEBLOAT_ITEMS = [
-  { name: "Disable Windows Copilot", kind: "AI tweak", preset: true },
-  { name: "Disable Windows Recall snapshots", kind: "AI tweak", preset: true },
-  { name: "Set diagnostic telemetry to minimum", kind: "Privacy", preset: true },
-  { name: "Candy Crush Saga & Clipchamp", kind: "Store apps", preset: true },
-  { name: "Disable Bing web search in Start", kind: "Privacy", preset: false },
-];
 const DEBLOAT_PRESET_COUNT = 4;
 
 /** Ticks Windows tweaks & Store apps, presses Run, and marks them Active/Removed with Revert. */
@@ -420,12 +403,6 @@ export function DebloatPanel() {
   );
 }
 
-const BROKEN = [
-  { name: "Photoshop CS6", what: "Shortcut to a missing program" },
-  { name: "OldUpdater", what: "Starts a program that's gone" },
-  { name: "Some Tool 1.2", what: "Uninstaller no longer exists" },
-];
-
 /** Ticks what is broken, presses Fix, and each item is fixed in turn. Then it is yours to try. */
 export function RepairPanel() {
   const ref = useRef<HTMLDivElement>(null);
@@ -490,31 +467,6 @@ export function RepairPanel() {
   );
 }
 
-const DRIVES = {
-  "C:": {
-    total: 451 * GB,
-    files: 968_003,
-    folders: [
-      { name: "Users", size: 212 * GB, pct: 100 },
-      { name: "Games", size: 148 * GB, pct: 70 },
-      { name: "Windows", size: 31 * GB, pct: 15 },
-      { name: "Program Files", size: 27 * GB, pct: 13 },
-    ],
-    largest: { name: "hiberfil.sys", size: 12.8 * GB },
-  },
-  "D:": {
-    total: 893 * GB,
-    files: 412_356,
-    folders: [
-      { name: "Games", size: 610 * GB, pct: 100 },
-      { name: "Videos", size: 166 * GB, pct: 27 },
-      { name: "Backups", size: 96 * GB, pct: 16 },
-      { name: "Music", size: 21 * GB, pct: 3.5 },
-    ],
-    largest: { name: "Backup 2026-10.zip", size: 64 * GB },
-  },
-} as const;
-
 /** Measures the drive: the bars grow and the totals count up. The drives can be switched. */
 export function DiskPanel() {
   const ref = useRef<HTMLDivElement>(null);
@@ -566,11 +518,6 @@ export function DiskPanel() {
     </Panel>
   );
 }
-
-const GROUPS = [
-  { name: "Project final.mp4", size: 1.2 * GB, copies: [{ where: "Videos", date: "Sep 22" }, { where: "Downloads", date: "Oct 20" }] },
-  { name: "setup.exe", size: 300 * 1024 ** 2, copies: [{ where: "Downloads", date: "Aug 3" }, { where: "Desktop", date: "Oct 2" }] },
-];
 
 /** Compares files, presses Keep newest, and the extra copies are ticked. Then newest and oldest can be swapped. */
 export function DuplicatesPanel() {

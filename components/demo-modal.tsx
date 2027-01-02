@@ -133,8 +133,8 @@ function Player({ groups, selected, total, onClose }: { groups: WindowGroup[]; s
             <p
               key={c.label}
               aria-hidden={i !== chapter}
-              className="col-start-1 row-start-1 transition-[opacity,translate,filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-              style={{ opacity: i === chapter ? 1 : 0, filter: i === chapter ? "none" : "blur(6px)", translate: `0 ${i === chapter ? 0 : 6}px` }}
+              className="col-start-1 row-start-1 transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              style={{ opacity: i === chapter ? 1 : 0, transform: `translate3d(0, ${i === chapter ? 0 : 6}px, 0)` }}
             >
               <span className="block text-lg font-semibold tracking-tight">{c.title}</span>
               <span className="block text-[15px] text-muted">{c.text}</span>
